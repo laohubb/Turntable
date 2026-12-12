@@ -179,7 +179,7 @@ function short(label) {
   font:
     600 17px Fredoka,
     sans-serif;
-  color: #005d42;
+  color: var(--accent);
   padding: 0;
   height: auto;
 }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Adapted from Lucide chart-pie. See lucide-license.txt -->
+  <rect width="32" height="32" rx="9" fill="#6554ed"/>
+  <g transform="translate(3 4) scale(1.08)" stroke-linejoin="round">
+    <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" fill="#ffda65" stroke="#ffda65"/>
+    <path d="M21.21 15.89A10 10 0 1 1 8 2.83L9 14Z" fill="white" stroke="white"/>
+    <path d="M9 14 4 21M9 14l5 9" stroke="#6554ed" stroke-width="1.6"/>
+  </g>
+</svg>

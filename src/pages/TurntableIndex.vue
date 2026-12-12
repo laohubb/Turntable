@@ -198,8 +198,9 @@ onUnmounted(() => {
     <header @click.capture="releasePointerFocus">
       <div class="bar">
         <div class="brand">
-          <i aria-hidden="true" class="mdi mdi-dice-5-outline"></i
-          >TurnTable<small class="desktop">随机转盘</small>
+          <img src="/spinner.svg" alt="" />TurnTable<small class="desktop"
+            >随机转盘</small
+          >
         </div>
         <nav>
           <button
@@ -392,7 +393,7 @@ onUnmounted(() => {
         >
           <div>
             <strong>{{ c.name }}</strong>
-            <em v-if="c.id === active">当前使用</em
+            <em v-if="c.id === active">使用中</em
             ><small>{{ c.options.join(' · ') }}</small>
           </div>
           <div class="actions">
