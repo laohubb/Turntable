@@ -6,11 +6,18 @@ import OptionList from '../components/OptionList.vue'
 import './turntable.scss'
 
 const id = () => crypto.randomUUID?.() || Date.now() + '-' + Math.random()
-const defaultWheel = () => ({
-  id: id(),
-  name: '是/否',
-  options: ['是', '否', '是', '否'],
-})
+const presetKey = 'turntable:presets:v1'
+const yesNo = { name: '是/否', options: ['是', '否', '是', '否'] }
+function defaultWheels(binary = yesNo) {
+  return [
+    { name: '今天吃什么', options: ['火锅', '盖饭', '面条', '饺子', '烧烤'] },
+    binary,
+    { name: '喝点什么', options: ['咖啡', '奶茶', '果汁', '气泡水', '白开水'] },
+    { name: '周末去哪', options: ['公园', '电影院', '博物馆', '书店', '市集'] },
+    { name: '做什么运动', options: ['散步', '慢跑', '骑行', '跳绳', '瑜伽'] },
+    { name: '随机数字', options: Array.from({ length: 10 }, (_, i) => String(i + 1)) },
+  ].map((c) => ({ ...c, id: c.id || id() }))
+}
 const warning = ref('')
 const categories = ref([])
 const active = ref()
@@ -23,16 +30,17 @@ function persist() {
   try {
     localStorage.setItem('options', JSON.stringify(categories.value))
     localStorage.setItem('currentSelection', current.value?.name || '')
+    localStorage.setItem(presetKey, '1')
     warning.value = ''
   } catch {
     warning.value = '浏览器无法保存修改，刷新后可能丢失。'
   }
 }
 try {
-  const saved = JSON.parse(localStorage.getItem('options') ?? 'null') ?? [
-    defaultWheel(),
-  ]
-  if (
+  const saved = JSON.parse(localStorage.getItem('options') ?? 'null')
+  if (saved === null) {
+    categories.value = defaultWheels()
+  } else if (
     !Array.isArray(saved) ||
     saved.some(
       (c) =>
@@ -40,10 +48,20 @@ try {
         !Array.isArray(c.options) ||
         c.options.some((o) => typeof o !== 'string'),
     )
-  )
+  ) {
     throw Error()
+  } else {
+    // 旧版首次访问会自动保存「是/否」。仅补一次，避免恢复用户后来删除的分类。
+    const legacyDefault =
+      saved.length === 1 &&
+      saved[0].name === yesNo.name &&
+      JSON.stringify(saved[0].options) === JSON.stringify(yesNo.options)
+    categories.value =
+      (!saved.length || legacyDefault) && !localStorage.getItem(presetKey)
+        ? defaultWheels(saved[0])
+        : saved.map((c) => ({ ...c, id: c.id || id() }))
+  }
   const selected = localStorage.getItem('currentSelection')
-  categories.value = saved.map((c) => ({ ...c, id: c.id || id() }))
   active.value = (
     categories.value.find((c) => c.name === selected) || categories.value[0]
   )?.id
@@ -51,7 +69,7 @@ try {
   persist()
 } catch {
   warning.value = '无法读取本地数据，已进入临时模式，不会覆盖原数据。'
-  categories.value = [defaultWheel()]
+  categories.value = defaultWheels()
   active.value = categories.value[0].id
 }
 const wheel = ref(),
@@ -81,9 +99,8 @@ function select(c) {
   persist()
 }
 function restore() {
-  const c = defaultWheel()
-  categories.value.push(c)
-  select(c)
+  categories.value = defaultWheels()
+  select(categories.value[0])
 }
 function manage() {
   query.value = ''
@@ -357,7 +374,7 @@ onUnmounted(() => {
       <h2>还没有转盘</h2>
       <p>创建一个分类，或者恢复默认转盘开始抽取。</p>
       <button class="primary" @click="edit()">＋ 新建我的转盘</button
-      ><button @click="restore">恢复默认「是/否」</button>
+      ><button @click="restore">恢复默认分类</button>
     </section>
 
     <dialog
