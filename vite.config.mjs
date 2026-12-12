@@ -48,10 +48,11 @@ export default defineConfig({
     Components(),
     ViteFonts({
       google: {
-        families: [{
-          name: 'Roboto',
-          styles: 'wght@100;300;400;500;700;900',
-        }],
+        families: [
+          { name: "Fredoka", styles: "wght@600" },
+          { name: "Space Mono", styles: "wght@400;700" },
+          { name: "Noto Sans SC", styles: "wght@400;500;700" },
+        ],
       },
     }),
   ],

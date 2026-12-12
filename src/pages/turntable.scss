@@ -1,0 +1,505 @@
+body {
+  touch-action: manipulation;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.studio {
+  --green: #005d42;
+  --line: #bdc9c1;
+  --soft: #f0f5f2;
+  min-height: 100dvh;
+  background: #f6faf7;
+  color: #181d1b;
+  font:
+    14px/1.55 'Noto Sans SC',
+    'PingFang SC',
+    sans-serif;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  & header {
+    background: white;
+    border-bottom: 1px solid var(--line);
+  }
+  & .bar,
+  & .between,
+  & .actions,
+  & nav,
+  & .brand,
+  & .scene,
+  & .entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & .bar,
+  & .between,
+  & .entry {
+    justify-content: space-between;
+  }
+  & .bar,
+  & .stage {
+    width: min(100%, 1152px);
+    margin: auto;
+    padding: 14px 24px;
+  }
+  & .brand {
+    font:
+      600 26px Fredoka,
+      'Arial Rounded MT Bold',
+      sans-serif;
+    letter-spacing: -0.6px;
+    white-space: nowrap;
+  }
+  & .brand i {
+    background: var(--green);
+    color: white;
+    font-size: 23px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  & small,
+  & p {
+    display: block;
+    font:
+      400 12px/1.6 'Noto Sans SC',
+      sans-serif;
+    color: #3e4943;
+    letter-spacing: 0;
+    margin-top: 4px;
+  }
+  & h2 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  & i {
+    font-size: 18px;
+    line-height: 1;
+  }
+  & button,
+  & .scene {
+    font-size: 13px;
+    font-weight: 500;
+    background: white;
+    color: var(--green);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 12px;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition:
+      background 0.12s,
+      transform 0.12s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  & button:enabled {
+    cursor: pointer;
+  }
+  & button:enabled:hover {
+    background: #e5eee9;
+  }
+  & button:active:enabled {
+    transform: scale(0.98);
+  }
+  & button:disabled {
+    cursor: default;
+    opacity: 0.58;
+  }
+  & button:focus-visible {
+    outline: 2px solid #646464;
+    outline-offset: 2px;
+  }
+  & nav button,
+  & .pill,
+  & .scene {
+    background: var(--soft);
+    border-radius: 30px;
+    color: #181d1b;
+  }
+  & nav button span,
+  & .pill span {
+    max-width: clamp(65px, 9vw, 124px);
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  & .primary {
+    color: white;
+    background: var(--green);
+    border-color: var(--green);
+  }
+  & .primary:enabled:hover {
+    background: #047857;
+  }
+  & .stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 32px;
+    padding-block: 40px;
+  }
+  & .play {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    text-align: center;
+  }
+  & .scene {
+    white-space: normal;
+    padding: 4px 14px;
+    max-width: 100%;
+  }
+  & .scene b,
+  & .odds i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    flex: none;
+  }
+  & .spin {
+    min-width: 204px;
+    height: 46px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  & .spin i {
+    font-size: 23px;
+  }
+  & .spin + small {
+    margin-top: 10px;
+  }
+  & .card,
+  & dialog {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    color: inherit;
+  }
+  & code {
+    font:
+      600 13px 'Space Mono',
+      monospace;
+    white-space: nowrap;
+  }
+  & .between > code,
+  & mark,
+  & em {
+    padding: 4px 9px;
+    background: var(--soft);
+    border-radius: 6px;
+    font-size: 12px;
+    font-style: normal;
+    white-space: nowrap;
+  }
+  & .odds {
+    padding: 0;
+    margin: 18px 0;
+    overflow: auto;
+    max-height: min(36vh, 350px);
+  }
+  & .odds li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--soft);
+    font-weight: 500;
+  }
+  & .odds li + li {
+    margin-top: 7px;
+  }
+  & .odds code {
+    margin-left: auto;
+  }
+  & .odds .hit {
+    background: #fff5d4;
+    box-shadow: inset 0 0 0 1px #fdc425;
+  }
+  & footer {
+    border-top: 1px solid #dfe3e1;
+    padding-top: 14px;
+  }
+  & .result,
+  & .won {
+    border-color: var(--green);
+    animation: reveal 0.24s ease-out;
+  }
+  & .result {
+    margin-bottom: 16px;
+  }
+  & .result h1 {
+    font-size: 28px;
+    line-height: 1.35;
+    margin-top: 12px;
+    color: var(--green);
+  }
+  & .result i.mdi-party-popper {
+    color: #785a00;
+  }
+  & mark {
+    background: #fdc425;
+    color: #3f2e00;
+  }
+  & .result .actions,
+  & dialog .actions {
+    margin: 14px 0 0;
+  }
+  & .empty {
+    margin: auto;
+    text-align: center;
+    max-width: 94%;
+  }
+  & .empty i {
+    font-size: 44px;
+    color: var(--green);
+  }
+  & .empty button {
+    margin: 15px 4px 0;
+  }
+  & dialog {
+    margin: auto;
+    width: min(94vw, 768px);
+    max-height: 90dvh;
+    padding: 0;
+    overscroll-behavior: contain;
+  }
+  & dialog::backdrop {
+    background: #181d1b59;
+  }
+  & dialog > section,
+  & form {
+    padding: 22px;
+  }
+  & .confirm {
+    width: min(94vw, 420px);
+  }
+  & .confirm p {
+    font-size: 14px;
+    margin: 14px 0;
+  }
+  & .confirm .actions,
+  & form footer {
+    justify-content: flex-end;
+  }
+  & .danger {
+    color: #ba1a1a;
+  }
+  & .red,
+  & .red:enabled:hover {
+    background: #ba1a1a;
+    color: white;
+    border-color: #ba1a1a;
+  }
+  & .entry {
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 10px;
+  }
+  & .entry > div:first-child {
+    min-width: 0;
+  }
+  & .entry small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .entry .actions {
+    margin: 0;
+  }
+  & .chosen {
+    background: var(--soft);
+    border-color: var(--green);
+  }
+  & em {
+    background: var(--green);
+    color: white;
+  }
+  & .columns {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 22px;
+    margin-top: 18px;
+  }
+  & label {
+    display: block;
+    font-weight: 600;
+  }
+  & label + small,
+  & label + p {
+    margin-bottom: 18px;
+  }
+  & input,
+  & textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-family: inherit;
+    font-weight: 400;
+    color: inherit;
+    outline: none;
+    box-shadow: none;
+  }
+  & input:focus,
+  & textarea:focus {
+    border-color: #666;
+    outline: none;
+    box-shadow: none;
+  }
+  & label input,
+  & textarea {
+    display: block;
+    margin-top: 7px;
+  }
+  & textarea {
+    resize: vertical;
+  }
+  & .preview {
+    background: var(--soft);
+    padding: 14px;
+    border-radius: 10px;
+    min-width: 0;
+  }
+  & .preview .odds {
+    max-height: 135px;
+    margin: 0;
+  }
+  & .preview li {
+    padding: 3px;
+    background: white;
+    font-size: 12px;
+  }
+  & form .danger {
+    margin-right: auto;
+  }
+  & [role='alert'] {
+    color: #ba1a1a;
+  }
+  & .mobile {
+    display: none;
+  }
+}
+@keyframes reveal {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .studio nav {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .studio {
+    & .desktop {
+      display: none;
+    }
+    & .mobile {
+      display: flex;
+    }
+    & .brand {
+      font-size: 21px;
+      gap: 5px;
+    }
+    & .brand i {
+      font-size: 19px;
+    }
+    & .bar {
+      padding: 12px;
+    }
+    & .pill span {
+      max-width: min(24vw, calc(100vw - 255px));
+    }
+    & button {
+      padding: 0 9px;
+      font-size: 12px;
+      min-height: 36px;
+    }
+    & .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 20px 16px max(20px, env(safe-area-inset-bottom));
+      width: min(100%, 480px);
+    }
+    & .stage > * {
+      width: 100%;
+    }
+    & .play {
+      gap: 26px;
+      padding-top: 12px;
+    }
+    & .dial:not(.mini) {
+      width: min(312px, 94%, 45dvh);
+    }
+    & .spin {
+      width: 100%;
+    }
+    & .play > div:last-child {
+      width: 100%;
+    }
+    & .card,
+    & dialog > section,
+    & form {
+      padding: 15px;
+    }
+    & .banner h2 {
+      margin-top: 4px;
+    }
+    & .won {
+      background: #fff9e8;
+      border-color: #fdc425;
+    }
+    & .manager {
+      width: 100%;
+      max-width: none;
+      margin: auto auto 0;
+      border-radius: 16px 16px 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    & .entry {
+      display: block;
+    }
+    & .entry .actions {
+      margin-top: 8px;
+      justify-content: flex-end;
+    }
+    & .entry code {
+      margin-right: auto;
+    }
+    & .columns {
+      display: block;
+    }
+    & .preview {
+      margin-top: 14px;
+    }
+    & input,
+    & textarea {
+      font-size: 16px;
+    }
+    & form footer {
+      position: sticky;
+      bottom: 0;
+      background: white;
+      flex-wrap: wrap;
+      padding-block: 10px;
+    }
+    & form footer button {
+      padding: 0 6px;
+    }
+  }
+}
