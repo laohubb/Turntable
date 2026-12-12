@@ -197,11 +197,11 @@ onUnmounted(() => {
   <div class="studio">
     <header @click.capture="releasePointerFocus">
       <div class="bar">
-        <div class="brand">
+        <h1 class="brand" aria-label="TurnTable 在线随机转盘">
           <img src="/spinner.svg" alt="" />TurnTable<small class="desktop"
             >随机转盘</small
           >
-        </div>
+        </h1>
         <nav>
           <button
             v-for="c in quick"
@@ -316,7 +316,7 @@ onUnmounted(() => {
             </h2>
             <mark>已选中</mark>
           </div>
-          <h1>{{ items[winner].label }}</h1>
+          <div class="winner">{{ items[winner].label }}</div>
           <p>
             来自「{{ current.name }}」· 扇区中奖概率
             {{ items[winner].percent }}%
