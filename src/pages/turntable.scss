@@ -52,10 +52,6 @@ body:has(dialog[open]) {
     letter-spacing: -0.6px;
     white-space: nowrap;
   }
-  & .brand img {
-    width: 30px;
-    height: 30px;
-  }
   & small,
   & p {
     display: block;
@@ -105,7 +101,9 @@ body:has(dialog[open]) {
   }
   & button:disabled {
     cursor: default;
-    opacity: 0.58;
+    &:where(:not(.hub)) {
+      opacity: 0.58;
+    }
   }
   & button:focus-visible {
     outline: 2px solid #646464;
@@ -442,10 +440,6 @@ body:has(dialog[open]) {
     & .brand {
       font-size: 21px;
       gap: 5px;
-    }
-    & .brand img {
-      width: 26px;
-      height: 26px;
     }
     & .bar {
       padding: 12px;
